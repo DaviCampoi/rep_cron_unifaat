@@ -10,7 +10,7 @@ const app = express();
 /** Inicializar rotas  */
 app.use("/", routes);
 
-const nodePort = process.env.NODEWEB_PORT;
+const nodePort = process.env.NODEWEB_PORT || 3000;  // Usa 3000 se NODEWEB_PORT não for definida
 /*** */
 /** Escolher as portas baseado se foi inicializado com ou sem nginx */
 const webPort = process.env.IS_CONTAINER ? 8080 : nodePort;

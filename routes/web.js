@@ -1,14 +1,18 @@
 import { Router } from 'express';
-
 import JsonHelloController from '../app/Http/Controllers/JsonHelloController.js';
 
-export default (function () {
+const router = Router();
 
-    const router = Router();
+// rota original
+router.get('/', JsonHelloController);
 
-    router.get('/', JsonHelloController);
+// 🔥 webhook
+router.post('/webhook/payment', (req, res) => {
+    const { event } = req.body;
 
+    console.log('Evento recebido:', event);
 
-    return router;
+    res.sendStatus(200);
+});
 
-})();
+export default router;

@@ -1,0 +1,7 @@
+import sync from './app/Commands/sync.js';
+
+const command = process.argv[2];
+
+if (command === 'sync') {
+    sync();
+}
